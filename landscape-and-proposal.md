@@ -2,25 +2,48 @@
 
 ## Landscape
 
-### Hermes Agent
+| | Codex / Claude Code | OpenClaw / Hermes Agent | Grok Bot | DeepSeek Harness | Vercel Eve | LangGraph + Deep Agents | Cloudflare Agents SDK | Amazon Infinity | Ours (proposed) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Type | Coding agent | Assistant | Hosted assistant | Plugin harness | Framework | Framework | Hosted runtime | Runtime | Assistant + runtime |
+| Shared memory | ❌ | ➖ | ✅ | ➖ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Memory search | ❌ | ✅ | ? | ? | ➖ | ✅ | ➖ | ❌ | ✅ |
+| Crash recovery | ❌ | ❌ | ? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Fast active agents | ✅ | ✅ | ? | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
+| Cheap idle agents | ❌ | ❌ | ❌ | ? | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-...
+✅ supported, ➖ partial, ❌ not provided, ? unknown.
 
-### OpenClaw
+### Codex / Claude Code
 
-...
+OpenAI's and Anthropic's coding agents, run from a terminal, an IDE, or the cloud. Memory is project and user Markdown files, with approval modes and command sandboxes. Their hosted APIs, OpenAI's Agents API and Claude Managed Agents, add durable sessions and hosted memory.
+
+### OpenClaw / Hermes Agent
+
+Self-hosted personal assistants with local Markdown memory, searchable by keyword (Hermes) or by meaning and keyword (OpenClaw). Hermes can add hosted memory providers, and both can run commands locally or in sandboxes such as Docker. OpenClaw's docs note that command approvals are not a per-user authorization boundary.
+
+### Grok Bot
+
+A hosted, always-on assistant from xAI (now SpaceXAI) that works on a cloud computer, in beta since August 2026. All bots on an account share one computer, and its docs warn against treating separate bots as a security boundary.
+
+### DeepSeek Harness
+
+DeepSeek's open-source harness, in public preview, where every part is a plugin, including sessions, sandboxes, memory, and permissions.
 
 ### Vercel Eve
 
-...
+A framework where each agent is a directory of files. Sessions run as durable workflows that checkpoint every step and can wait for approval without holding compute, built around Vercel's platform services.
+
+### LangGraph + Deep Agents
+
+The most widely used agent framework, with Deep Agents as its ready-made harness. It checkpoints state at every step, keeps long-term memory in a shared store, and runs commands through sandbox providers.
+
+### Cloudflare Agents SDK
+
+Each agent runs as its own small stateful service on Cloudflare's platform, staying in memory while active and hibernating when idle. Crash-recoverable steps and sandboxed code execution are built in.
 
 ### Amazon Infinity
 
-...
-
-### Temporal
-
-...
+An early research runtime in Rust from AWS and UC Berkeley's Hydro project. It saves and suspends an agent at every tool call, using about 100 KB per idle agent. The "75,000 agents on a Raspberry Pi" pitch is extrapolated from 8 GB of memory, not measured on a Pi.
 
 ## Problems
 
